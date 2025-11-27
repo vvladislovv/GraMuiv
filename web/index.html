@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ОП.10 · Кабинет успеваемости</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-gradient"></div>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="badge">ОП.10 «Численные методы»</p>
+          <h1>Кабинет успеваемости</h1>
+          <p class="subtitle">
+            Выберите свою фамилию и получите персональную статистику посещений и оценок
+            по лекциям и практикам.
+          </p>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <label for="subjectSelect">Предмет</label>
+            <select id="subjectSelect">
+              <option value="">— выберите предмет —</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="studentSelect">Фамилия и инициалы</label>
+            <select id="studentSelect" disabled>
+              <option value="">Сначала выберите предмет</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <section id="overview" class="card hidden">
+        <header class="card-header">
+          <div>
+            <p class="label">Студент</p>
+            <h2 id="studentName"></h2>
+          </div>
+          <p id="generatedAt" class="meta"></p>
+        </header>
+
+        <div class="stats-grid">
+          <article class="stat">
+            <p class="label">Отмечено занятий</p>
+            <p class="value" id="statMarked">—</p>
+            <p class="hint">из <span id="statTotal">0</span> возможных</p>
+          </article>
+          <article class="stat danger">
+            <p class="label">Пропусков «нб»</p>
+            <p class="value" id="statAbsences">—</p>
+            <p class="hint">без уважительной причины</p>
+          </article>
+          <article class="stat success">
+            <p class="label">Получено оценок</p>
+            <p class="value" id="statGrades">—</p>
+            <p class="hint" id="statGradesList">—</p>
+          </article>
+          <article class="stat neutral">
+            <p class="label">Посещаемость</p>
+            <p class="value" id="statAttendance">—</p>
+            <p class="hint">доля присутствий</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="lessonBlock" class="card hidden">
+        <header class="card-header compact">
+          <div>
+            <p class="label">Детализация</p>
+            <h3>Журнал по датам</h3>
+          </div>
+          <div class="legend">
+            <span class="pill success">Оценка</span>
+            <span class="pill danger">нб</span>
+            <span class="pill neutral">—</span>
+          </div>
+        </header>
+        <div class="table-wrapper">
+          <table id="lessonTable">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Дата</th>
+                <th>Месяц</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="lessonRowTemplate">
+      <tr>
+        <td class="col-order"></td>
+        <td class="col-date"></td>
+        <td class="col-month"></td>
+        <td class="col-status"></td>
+      </tr>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
+
